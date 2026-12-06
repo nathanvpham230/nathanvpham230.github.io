@@ -28,18 +28,11 @@ html {
 
 /*
  * Scale the desktop layout with the available screen shape.
- * 1920x1080 = 65%, 3440x1440 = 100%, with fluid sizing between them.
- * A tall 1340x1440-style window uses the requested 90% scale.
+ * 1920x1080 = 65%, 3440x1440 = 90%, with fluid sizing between them.
  */
 @media (min-width: 1024px) {
   html {
-    font-size: clamp(10.4px, calc(3.326px + 0.3684vw), 16px);
-  }
-}
-
-@media (min-width: 1024px) and (min-height: 1300px) and (max-aspect-ratio: 4 / 3) {
-  html {
-    font-size: 14.4px;
+    font-size: clamp(10.4px, calc(5.347px + 0.2632vw), 14.4px);
   }
 }
 
