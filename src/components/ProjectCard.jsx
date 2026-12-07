@@ -2,13 +2,13 @@ import PushPin from './PushPin';
 import WashiTape from './WashiTape';
 
 const sizeClasses = {
-  '1x1': 'col-span-1 row-span-1',
-  '1x2': 'col-span-1 row-span-2',
-  '2x1': 'col-span-2 row-span-1',
-  '2x2': 'col-span-2 row-span-2',
-  '2x3': 'col-span-2 row-span-3',
-  '3x2': 'col-span-3 row-span-2',
-  '3x1': 'col-span-3 row-span-1',
+  '1x1': 'col-span-1',
+  '1x2': 'col-span-1',
+  '2x1': 'col-span-2',
+  '2x2': 'col-span-2',
+  '2x3': 'col-span-2',
+  '3x2': 'col-span-3',
+  '3x1': 'col-span-3',
 };
 
 export default function ProjectCard({ project, onClick }) {
@@ -16,7 +16,6 @@ export default function ProjectCard({ project, onClick }) {
     title,
     tag,
     date,
-    tools,
     summary,
     pinColor,
     rotate,
@@ -80,7 +79,7 @@ export default function ProjectCard({ project, onClick }) {
 
   return (
     <div
-      className={`relative h-full ${gridClass}`}
+      className={`relative self-start ${gridClass}`}
       style={{ transform: `rotate(${rotate}deg)` }}
     >
       {attachment === 'tape' ? (
@@ -98,7 +97,7 @@ export default function ProjectCard({ project, onClick }) {
       )}
       <button
         onClick={onClick}
-        className={`paper-edge relative overflow-hidden w-full h-full text-left transition-transform duration-200 hover:-translate-y-1 hover:rotate-0 cursor-pointer ${
+        className={`paper-edge relative overflow-hidden w-full text-left transition-transform duration-200 hover:-translate-y-1 hover:rotate-0 cursor-pointer ${
           horizontal ? 'flex flex-row gap-4 items-stretch p-4 pt-7' : 'flex flex-col p-4 pt-7'
         }`}
       >
@@ -120,7 +119,7 @@ export default function ProjectCard({ project, onClick }) {
           </>
         ) : imageOnly ? (
           <>
-            <div className="relative flex-1 min-h-0 mb-1.5">
+            <div className="relative h-56 mb-1.5">
               {hasImages ? (
                 <>
                   <img src={images[0]} alt={title} className="w-full h-full object-contain" />
@@ -162,16 +161,6 @@ export default function ProjectCard({ project, onClick }) {
               <p className="text-sm leading-relaxed text-[var(--ink-soft)] mb-3 overflow-hidden line-clamp-4">
                 {summary}
               </p>
-              <div className="flex flex-wrap gap-1.5 mt-auto">
-                {tools.map((t) => (
-                  <span
-                    key={t}
-                    className="font-mono text-xs px-2 py-0.5 bg-[var(--card-cream-2)] border border-black/10 rounded-sm"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
             </div>
           </>
         )}
