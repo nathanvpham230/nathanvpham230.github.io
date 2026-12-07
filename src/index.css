@@ -43,7 +43,7 @@ body {
 }
 
 /* Size the actual cards, not just their rem-based text and padding.
-   The landscape photo and portrait About card need different widths. */
+   The photo and compact About card need different widths. */
 .about-section {
   width: 100%;
   padding: 2rem 2rem 4rem;
@@ -61,11 +61,17 @@ body {
 
 .about-card {
   width: 100%;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 10 / 9;
   min-width: 0;
 }
 
 @media (min-width: 768px) {
+  .about-card {
+    /* Keep the text centered at its previous position while trimming
+       the empty paper above and below to match the annotated reference. */
+    margin-block-start: 30%;
+  }
+
   .about-grid {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     /* Reserve room for the quote, browser viewport, frame and Toolbelt. */
