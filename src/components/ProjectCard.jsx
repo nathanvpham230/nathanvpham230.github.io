@@ -20,6 +20,7 @@ export default function ProjectCard({ project, onClick }) {
     pinColor,
     rotate,
     images,
+    imageSide = 'left',
     size = '1x2',
     attachment = 'pin', // 'pin' (default) or 'tape'
   } = project;
@@ -50,36 +51,26 @@ export default function ProjectCard({ project, onClick }) {
           </span>
         )}
       </div>
-    ) : (
-      <div
-        className={`w-full shrink-0 border border-dashed border-black/20 flex items-center justify-center text-xs font-mono text-[var(--ink-soft)] ${placeholderHeight}`}
-      >
-        add images
-      </div>
-    );
+    ) : null;
 
   // Side-by-side cards (image beside text): image always fills the full
   // height; its width follows from aspect ratio, capped so it can't
   // crowd out all the text space.
   const FillHeightImage = () =>
     hasImages ? (
-      <div className="relative h-full shrink-0 max-w-[48%]">
-        <img src={images[0]} alt={title} className="h-full w-auto max-w-full object-contain block" />
+      <div className="relative w-1/2 shrink-0 self-start">
+        <img src={images[0]} alt={title} className="w-full h-auto object-contain block" />
         {images.length > 1 && (
           <span className="absolute bottom-1.5 right-1.5 font-mono text-[10px] px-1.5 py-0.5 bg-black/60 text-white rounded-sm">
             +{images.length - 1}
           </span>
         )}
       </div>
-    ) : (
-      <div className="h-full w-40 shrink-0 border border-dashed border-black/20 flex items-center justify-center text-xs font-mono text-[var(--ink-soft)]">
-        add images
-      </div>
-    );
+    ) : null;
 
   return (
     <div
-      className={`relative self-start ${gridClass}`}
+      className={`relative self-start mb-4 ${gridClass}`}
       style={{ transform: `rotate(${rotate}deg)` }}
     >
       {attachment === 'tape' ? (
@@ -103,7 +94,7 @@ export default function ProjectCard({ project, onClick }) {
       >
         {horizontal ? (
           <>
-            <FillHeightImage />
+            {imageSide === 'right' ? null : <FillHeightImage />}
             <div className="flex-1 min-w-0 min-h-0 overflow-hidden flex flex-col justify-center">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-mono text-[10px] uppercase tracking-wide text-[var(--ink-soft)]">
@@ -116,25 +107,18 @@ export default function ProjectCard({ project, onClick }) {
                 {summary}
               </p>
             </div>
+            {imageSide === 'right' ? <FillHeightImage /> : null}
           </>
         ) : imageOnly ? (
           <>
-            <div className="relative h-56 mb-1.5">
-              {hasImages ? (
-                <>
-                  <img src={images[0]} alt={title} className="w-full h-full object-contain" />
-                  {images.length > 1 && (
-                    <span className="absolute bottom-1.5 right-1.5 font-mono text-[10px] px-1.5 py-0.5 bg-black/60 text-white rounded-sm">
-                      +{images.length - 1}
-                    </span>
-                  )}
-                </>
-              ) : (
-                <div className="w-full h-full border border-dashed border-black/20 flex items-center justify-center text-xs font-mono text-[var(--ink-soft)]">
-                  add images
-                </div>
+            {hasImages && <div className="relative mb-1.5">
+              <img src={images[0]} alt={title} className="w-full h-auto object-contain block" />
+              {images.length > 1 && (
+                <span className="absolute bottom-1.5 right-1.5 font-mono text-[10px] px-1.5 py-0.5 bg-black/60 text-white rounded-sm">
+                  +{images.length - 1}
+                </span>
               )}
-            </div>
+            </div>}
             <div className="flex items-center justify-between shrink-0">
               <h3 className="font-hand text-base leading-tight truncate">{title}</h3>
               <span className="font-mono text-[10px] text-[var(--ink-soft)] shrink-0 ml-2">

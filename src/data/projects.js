@@ -4,7 +4,7 @@
 //   Do NOT use a local filesystem path (like C:\Users\...\image.png) — the
 //   browser can't load that. The first image is used as the card preview.
 //   All images appear in the click-through gallery. Leave the array empty
-//   to show a placeholder.
+//   to omit the image panel until an image is available.
 // size: how many grid tiles this card takes up. A 1x1 tile is a fixed
 //   27rem x 18rem (3:2 landscape ratio), sized so 3 tiles fill the
 //   corkboard's width edge-to-edge on a normal 16:9 monitor. Options:
@@ -13,6 +13,7 @@
 //   '3x2' and '3x1' are wider than tall, so the image sits beside the
 //   text instead of on top of it. The grid caps at 5 columns on wider
 //   monitors — same fixed tile size, more of them per row.
+// imageSide: 'left' (default) or 'right' for wide 2x1 posts.
 // attachment: 'pin' (default — a pushpin) or 'tape' (a washi-tape strip
 //   instead). Purely visual, doesn't affect layout.
 export const projects = [
@@ -54,7 +55,7 @@ export const projects = [
     tag: 'CAD / Assembly',
     date: '2026',
     images: [],
-    size: '2x2',
+    size: '2x1',
     summary:
       'Placeholder — same idea: what it is, what problem it solves, and what was tricky about it. If it is part of a larger assembly, a quick exploded view screenshot works well as the pinned image.',
     details:
