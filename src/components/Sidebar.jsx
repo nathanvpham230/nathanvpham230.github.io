@@ -8,7 +8,7 @@ const links = [
 export default function Sidebar() {
   return (
     <aside
-      className="lg:sticky lg:top-0 lg:self-start lg:h-screen lg:w-[22rem] w-full z-40 shrink-0"
+      className="lg:sticky lg:top-0 lg:self-start lg:h-screen lg:w-[22rem] w-full z-0 shrink-0"
       style={{ background: 'var(--sidebar-bg)' }}
     >
       {/* Mobile / portrait: compact top bar */}

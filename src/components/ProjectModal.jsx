@@ -18,12 +18,12 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  const { title, tag, date, tools, summary, details, links, images, pinColor } = project;
+  const { title, tag, date, summary, details, links, images, pinColor } = project;
   const hasImages = images && images.length > 0;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
       style={{ background: 'rgba(20, 14, 8, 0.75)' }}
       onClick={onClose}
     >
@@ -106,17 +106,6 @@ export default function ProjectModal({ project, onClose }) {
             {details}
           </div>
         )}
-
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {tools.map((t) => (
-            <span
-              key={t}
-              className="font-mono text-[10px] px-2 py-0.5 bg-[var(--card-cream-2)] border border-black/10 rounded-sm"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
 
         {links && links.length > 0 && (
           <div className="flex gap-4 border-t border-black/10 pt-4">

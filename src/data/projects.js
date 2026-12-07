@@ -22,7 +22,6 @@ export const projects = [
     tag: 'Embedded / Firmware',
     date: '2026',
     images: [], // e.g. ['/projects/radar-display/1.jpg', '/projects/radar-display/2.jpg']
-    tools: ['Pico SDK', 'C', 'mmWave Radar', 'SPI TFT'],
     size: '1x2',
     summary:
       "A real-time radar display built on a Raspberry Pi Pico, pairing an HLK-LD2460 mmWave sensor with a 3.5\" ILI9486 SPI screen. Reverse-engineered the sensor's UART protocol from raw hex captures, wrote an interrupt-driven ring buffer to keep up with fast sweeps, and hand-rolled a no-framebuffer rendering pipeline (the Pico's 264KB RAM can't hold a full 480x320 buffer) that reblits from a background image to erase old target blips.",
@@ -40,7 +39,6 @@ export const projects = [
     tag: 'Mechanical Design',
     date: '2026',
     images: [], // TODO: point at your own image, e.g. '/projects/fusion-360-project/render.png'
-    tools: ['Fusion 360'],
     size: '1x2',
     summary:
       'Placeholder — drop in a couple sentences on what this part/assembly does, the design constraints you were working within, and any interesting manufacturing or fit considerations. A render or photo goes a long way here.',
@@ -56,7 +54,6 @@ export const projects = [
     tag: 'CAD / Assembly',
     date: '2026',
     images: [],
-    tools: ['Onshape'],
     size: '2x2',
     summary:
       'Placeholder — same idea: what it is, what problem it solves, and what was tricky about it. If it is part of a larger assembly, a quick exploded view screenshot works well as the pinned image.',
@@ -72,7 +69,6 @@ export const projects = [
     tag: 'CAD / Assembly',
     date: '2026',
     images: ['/projects/mayrong/render.png'],
-    tools: ['Fusion 360'],
     size: '1x2',
     summary:
       "The smallest currently availible 'Nerf' compatible blaster capible of firing over 200 Feet Per Second, running on off-the-shelf components. This was purpose built to replace my preexsisting blaster designs as the culmination of everything I've learned about compact layout planning from my previous projects.",
@@ -88,7 +84,6 @@ export const projects = [
     tag: 'CAD / Assembly',
     date: '2026',
     images: ['/projects/cameraball/render.png'], // put render.png in public/projects/cameraball/
-    tools: ['Fusion 360'],
     size: '1x2',
     summary:
       'A compact, throwable camera designed for surveying. Utilizes a combination of technical materials and a compliant design for durability when thrown.',
@@ -104,7 +99,6 @@ export const projects = [
     tag: 'CAD / Assembly',
     date: '2026',
     images: ['/projects/backrig/render.png'], // put render.png in public/projects/backrig/
-    tools: ['Fusion 360'],
     size: '1x2',
     summary:
       'A compact, throwable camera designed for surveying. Utilizes a combination of technical materials and a compliant design for durability when thrown.',
