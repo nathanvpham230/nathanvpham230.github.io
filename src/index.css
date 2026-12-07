@@ -42,6 +42,37 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
+/* Size the actual cards, not just their rem-based text and padding.
+   The landscape photo and portrait About card need different widths. */
+.about-section {
+  width: 100%;
+  padding: 2rem 2rem 4rem;
+  margin-inline: auto;
+}
+
+.about-grid {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 560px;
+}
+
+.about-card {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    /* Reserve room for the quote, browser viewport, frame and Toolbelt. */
+    max-width: min(1040px, calc((100svh - 280px) * 1.6667));
+  }
+}
+
 .font-hand {
   font-family: 'Kalam', cursive;
 }

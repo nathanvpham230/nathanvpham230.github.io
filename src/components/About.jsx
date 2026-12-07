@@ -3,9 +3,9 @@ import { skills } from '../data/projects';
 
 export default function About() {
   return (
-    <section id="about" className="w-full max-w-[1200px] mx-auto px-6 md:px-10 py-20">
-      <div className="grid md:grid-cols-2 gap-8 lg:gap-10 items-start">
-        <div className="flex flex-col gap-12">
+    <section id="about" className="about-section">
+      <div className="about-grid">
+        <div className="flex flex-col gap-8 min-w-0">
           <div className="relative rotate-1">
             <PushPin color="var(--pin-red)" style={{ top: -11, left: 28, zIndex: 20 }} />
             <div className="paper-edge p-3">
@@ -38,7 +38,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="relative -rotate-1 w-full aspect-[2/3]">
+        <div className="about-card relative -rotate-1">
           <PushPin color="var(--pin-blue)" style={{ top: -11, left: '50%', marginLeft: -11, zIndex: 20 }} />
           <div className="paper-edge p-8 h-full flex flex-col justify-center">
             <h2 className="font-hand text-4xl mb-4">About</h2>
