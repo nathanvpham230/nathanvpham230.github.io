@@ -11,7 +11,7 @@ import Contact from './components/Contact';
 export default function App() {
   return (
     <div className="min-h-screen" style={{ background: 'var(--sidebar-bg)' }}>
-      <div className="max-w-[2880px] mx-auto flex flex-col lg:flex-row">
+      <div className="max-w-[1920px] mx-auto flex flex-col lg:flex-row">
         <Sidebar />
 
         <main className="flex-1 p-3 sm:p-6 lg:p-8 min-w-0">
